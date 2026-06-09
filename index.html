@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI小侦探 - 动物救助站救援任务</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🐾</div>
+            <div class="title-area">
+                <h1>AI小侦探</h1>
+                <p class="subtitle">动物救助站救援任务</p>
+            </div>
+            <div class="energy-stars">
+                <span class="star" id="star1">⭐</span>
+                <span class="star" id="star2">⭐</span>
+                <span class="star" id="star3">⭐</span>
+                <span class="star" id="star4">⭐</span>
+            </div>
+        </div>
+        <div class="level-indicator" id="levelIndicator">
+            <span id="levelText">关卡 1：侦探入学考试</span>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 开场情境 -->
+        <div class="scene" id="openingScene">
+            <div class="scene-content">
+                <div class="hero-image">
+                    <div class="crying-aardvark">😢🐗</div>
+                    <p class="animal-name">受伤的土豚</p>
+                </div>
+                <div class="story-text">
+                    <h2>📢 动物救助站紧急呼叫！</h2>
+                    <p>一只受伤的土豚躲在草丛中，需要计算机AI快速通过图像识别技术才能派出救援队。</p>
+                    <p><strong>请你作为AI小侦探，训练出一个聪明的AI助手！</strong></p>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="startGame()">开始救援任务 🚀</button>
+            </div>
+        </div>
+
+        <!-- 第一关：单选题 -->
+        <div class="quiz-section" id="level1" style="display: none;">
+            <div class="quiz-card">
+                <div class="quiz-header">
+                    <h3>📚 原理回顾 · 侦探入学考试</h3>
+                    <p>回顾目标：人类与机器识别图像的三个步骤</p>
+                </div>
+                <div class="question-container">
+                    <div class="question">
+                        <span class="question-number">第 1 题</span>
+                        <p>人类通过眼睛看到动物的形状、颜色、纹路，这属于图像识别的哪一步？</p>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" data-answer="A" onclick="checkSingleAnswer('A')">
+                            <span class="option-label">A</span>
+                            <span class="option-text">搜索记忆库</span>
+                        </button>
+                        <button class="option-btn" data-answer="B" onclick="checkSingleAnswer('B')">
+                            <span class="option-label">B</span>
+                            <span class="option-text">提取特征</span>
+                        </button>
+                        <button class="option-btn" data-answer="C" onclick="checkSingleAnswer('C')">
+                            <span class="option-label">C</span>
+                            <span class="option-text">输出答案</span>
+                        </button>
+                        <button class="option-btn" data-answer="D" onclick="checkSingleAnswer('D')">
+                            <span class="option-label">D</span>
+                            <span class="option-text">拍摄照片</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="feedback" id="level1Feedback"></div>
+            </div>
+        </div>
+
+        <!-- 第二关：配对选择题 - 简化版 -->
+        <div class="quiz-section" id="level2" style="display: none;">
+            <div class="quiz-card">
+                <div class="quiz-header">
+                    <h3>🔗 配对挑战 · 人机对应</h3>
+                    <p>请为下面的人类识别步骤选择对应的计算机步骤</p>
+                </div>
+                
+                <!-- 题目1：人类的眼睛 -->
+                <div class="simple-question">
+                    <div class="question-text">
+                        <span class="step-number">第二步</span>
+                        <p><strong>人类的眼睛</strong> → 对应计算机的哪个部分？</p>
+                    </div>
+                    <div class="simple-options">
+                        <button class="simple-option" data-question="q1" data-answer="A" onclick="selectSimpleAnswer('q1', 'A')">A. 数据库</button>
+                        <button class="simple-option" data-question="q1" data-answer="B" onclick="selectSimpleAnswer('q1', 'B')">B. 摄像头和上传图片</button>
+                        <button class="simple-option" data-question="q1" data-answer="C" onclick="selectSimpleAnswer('q1', 'C')">C. 算法程序</button>
+                    </div>
+                    <div class="question-result" id="result_q1"></div>
+                </div>
+                
+                <!-- 题目2：提取特征 -->
+                <div class="simple-question">
+                    <div class="question-text">
+                        <span class="step-number">第三步</span>
+                        <p><strong>人类提取特征</strong> → 对应计算机的哪个部分？</p>
+                    </div>
+                    <div class="simple-options">
+                        <button class="simple-option" data-question="q2" data-answer="A" onclick="selectSimpleAnswer('q2', 'A')">A. 数据库</button>
+                        <button class="simple-option" data-question="q2" data-answer="B" onclick="selectSimpleAnswer('q2', 'B')">B. 摄像头和上传图片</button>
+                        <button class="simple-option" data-question="q2" data-answer="C" onclick="selectSimpleAnswer('q2', 'C')">C. 算法程序</button>
+                    </div>
+                    <div class="question-result" id="result_q2"></div>
+                </div>
+                
+                <!-- 题目3：记忆识别 -->
+                <div class="simple-question">
+                    <div class="question-text">
+                        <span class="step-number">第四步</span>
+                        <p><strong>人类大脑记忆库</strong> → 对应计算机的哪个部分？</p>
+                    </div>
+                    <div class="simple-options">
+                        <button class="simple-option" data-question="q3" data-answer="A" onclick="selectSimpleAnswer('q3', 'A')">A. 数据库</button>
+                        <button class="simple-option" data-question="q3" data-answer="B" onclick="selectSimpleAnswer('q3', 'B')">B. 摄像头和上传图片</button>
+                        <button class="simple-option" data-question="q3" data-answer="C" onclick="selectSimpleAnswer('q3', 'C')">C. 算法程序</button>
+                    </div>
+                    <div class="question-result" id="result_q3"></div>
+                </div>
+                
+                <div class="feedback" id="level2Feedback"></div>
+                <button class="btn btn-primary btn-large" id="level2Submit" style="display: none;" onclick="submitMatchAnswers()">提交答案 ✅</button>
+            </div>
+        </div>
+
+        <!-- 第三关：AI训练 -->
+        <div class="train-section" id="level3" style="display: none;">
+            <div class="train-card">
+                <div class="train-header">
+                    <h3>🚀 训练AI · 拯救土豚</h3>
+                    <p>现在训练能识别土豚的AI模型！</p>
+                </div>
+                
+                <!-- 训练阶段选择 -->
+                <div class="training-phase" id="phaseSelect">
+                    <div class="phase-card active" id="phaseA">
+                        <div class="phase-icon">📦</div>
+                        <h4>素材包A训练</h4>
+                        <p>5张同一角度、同一表情的土豚正面照</p>
+                        <button class="btn btn-secondary" onclick="startPhaseA()">开始训练 A</button>
+                    </div>
+                    <div class="phase-card" id="phaseB" style="opacity: 0.5;">
+                        <div class="phase-icon">📦</div>
+                        <h4>素材包B训练</h4>
+                        <p>6张以上不同角度、表情、背景的土豚照片</p>
+                        <button class="btn btn-secondary" disabled>完成A训练后解锁</button>
+                    </div>
+                </div>
+
+                <!-- 图像上传区域 -->
+                <div class="upload-area" id="uploadArea" style="display: none;">
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">📷</div>
+                        <p>点击或拖拽上传土豚图片</p>
+                        <p class="hint">（素材包A需要5张图片）</p>
+                        <input type="file" id="imageUpload" accept="image/*" multiple hidden onchange="handleImageUpload(event)">
+                        <button class="btn btn-primary" onclick="document.getElementById('imageUpload').click()">选择图片</button>
+                    </div>
+                </div>
+
+                <!-- 图片预览 -->
+                <div class="preview-area" id="previewArea" style="display: none;">
+                    <div class="package-type-badge" id="packageTypeBadge"></div>
+                    <h4>已采集的图片</h4>
+                    <div class="image-grid" id="imageGrid"></div>
+                    <button class="btn btn-primary btn-large" onclick="startTraining()">🚀 开始训练模型</button>
+                </div>
+
+                <!-- 训练动画 -->
+                <div class="training-animation" id="trainingAnimation" style="display: none;">
+                    <div class="animation-icon">🧠</div>
+                    <p id="trainingText">正在训练中...</p>
+                    <div class="feature-tags" id="featureTags"></div>
+                </div>
+
+                <!-- 训练完成 -->
+                <div class="train-complete" id="trainComplete" style="display: none;">
+                    <div class="complete-icon">✅</div>
+                    <h4>训练完成！</h4>
+                    <p id="completeMessage"></p>
+                    <div class="feature-list" id="featureList"></div>
+                    <button class="btn btn-primary" onclick="goToTest()">🔍 检验模型</button>
+                </div>
+
+                <!-- 测试区域 -->
+                <div class="test-area" id="testArea" style="display: none;">
+                    <h4>检验AI模型</h4>
+                    <p>上传一张土豚照片测试AI识别能力</p>
+                    <div class="upload-zone" id="testUploadZone">
+                        <div class="upload-icon">📷</div>
+                        <p>上传测试图片</p>
+                        <input type="file" id="testImageUpload" accept="image/*" hidden onchange="handleTestImageUpload(event)">
+                        <button class="btn btn-primary" onclick="document.getElementById('testImageUpload').click()">选择测试图片</button>
+                    </div>
+                    <div class="test-preview" id="testPreview" style="display: none;">
+                        <img id="testImage" src="" alt="测试图片">
+                        <button class="btn btn-success" onclick="startRecognition()">开始识别</button>
+                    </div>
+                    <div class="result-display" id="resultDisplay" style="display: none;">
+                        <div class="result-card" id="resultCard">
+                            <div class="result-icon" id="resultIcon"></div>
+                            <div class="result-label" id="resultLabel"></div>
+                            <div class="result-confidence">置信度：<strong id="resultConfidence"></strong></div>
+                            <div class="result-explanation" id="resultExplanation"></div>
+                        </div>
+                        <div class="next-phase" id="nextPhase" style="display: none;">
+                            <button class="btn btn-warning" onclick="goToPhaseB()">👉 训练素材包B</button>
+                        </div>
+                        <div class="to-level4" id="toLevel4" style="display: none;">
+                            <button class="btn btn-success" onclick="goToLevel4()">🎯 进入最终挑战</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第四关：综合问答 -->
+        <div class="quiz-section" id="level4" style="display: none;">
+            <div class="quiz-card" style="position: relative;">
+                <div class="quiz-header">
+                    <h3>🏆 最终挑战 · 知识问答</h3>
+                </div>
+                
+                <!-- 问题区域 -->
+                <div id="level4Questions" style="position: relative; z-index: 1;">
+                    <!-- 选择题1 -->
+                    <div class="question-container" id="question_q1">
+                        <div class="question">
+                            <span class="question-number">第 1 题</span>
+                            <p>你认为哪个素材包训练出来的AI模型更容易成功识别出土豚？为什么？</p>
+                        </div>
+                        <div class="options">
+                            <button class="option-btn" data-answer="A" onclick="checkLevel4Answer('q1', 'A')">
+                                <span class="option-label">A</span>
+                                <span class="option-text">素材包A，因为照片数量少，AI学得更快、更专注。</span>
+                            </button>
+                            <button class="option-btn" data-answer="B" onclick="checkLevel4Answer('q1', 'B')">
+                                <span class="option-label">B</span>
+                                <span class="option-text">素材包A，因为所有照片都是正面，特征特别清晰。</span>
+                            </button>
+                            <button class="option-btn" data-answer="C" onclick="checkLevel4Answer('q1', 'C')">
+                                <span class="option-label">C</span>
+                                <span class="option-text">素材包B，因为照片多样（不同角度、背景、表情），AI学到了更全面的特征。</span>
+                            </button>
+                            <button class="option-btn" data-answer="D" onclick="checkLevel4Answer('q1', 'D')">
+                                <span class="option-label">D</span>
+                                <span class="option-text">素材包B，因为照片数量更多，AI的记忆力更强。</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 选择题2 -->
+                    <div class="question-container" id="question_q2">
+                        <div class="question">
+                            <span class="question-number">第 2 题</span>
+                            <p>如果未来救助站在下雪天拍到了土豚的照片，想让AI也能认出来，应该怎么做？</p>
+                        </div>
+                        <div class="options">
+                            <button class="option-btn" data-answer="A" onclick="checkLevel4Answer('q2', 'A')">
+                                <span class="option-label">A</span>
+                                <span class="option-text">给AI看更多雪地里的土豚照片</span>
+                            </button>
+                            <button class="option-btn" data-answer="B" onclick="checkLevel4Answer('q2', 'B')">
+                                <span class="option-label">B</span>
+                                <span class="option-text">给AI看更多正面照（和以前一样）</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 开放思考题 -->
+                    <div class="essay-question">
+                        <div class="question">
+                            <span class="question-number">开放思考题</span>
+                            <p>如果你是救助站站长，你在训练图像识别的AI时，你会如何做，让AI变得更聪明？</p>
+                            <p class="hint">提示：可以从数据多样性、图片质量、特征提取等角度思考。</p>
+                        </div>
+                        <textarea id="essayAnswer" placeholder="请在这里输入你的回答..." oninput="checkEssayInput()"></textarea>
+                    </div>
+                </div>
+                
+                <!-- 通关结果遮罩层 -->
+                <div class="result-overlay" id="resultOverlay" style="display: none;">
+                    <div class="final-result" id="finalResult">
+                        <div class="result-icon animated">🏆</div>
+                        <h3>🎊 恭喜胜利！</h3>
+                        <div class="celebration-badge">名侦探：AI 训练大师</div>
+                        <div class="celebration">
+                            <span class="emoji">🐾</span>
+                            <span class="emoji">🦔</span>
+                            <span class="emoji">🌟</span>
+                        </div>
+                        <p class="success-message">你已经掌握了 AI 图像识别的核心奥秘，成功解救了土豚！</p>
+                        <div class="animal-rescue">
+                            <div class="animal-emoji">🦔</div>
+                            <p>土豚感谢你的帮助！</p>
+                        </div>
+                        <div class="conclusion">
+                            <h4>🎯 核心结论</h4>
+                            <p><strong>数据越多样 → 特征越全面 → 识别越准确</strong></p>
+                            <p>通过这次训练，你学会了AI图像识别的核心原理：</p>
+                            <ul>
+                                <li>📷 图像采集：多样化数据的重要性</li>
+                                <li>🧠 特征提取：核心特征vs表面特征</li>
+                                <li>🔍 模型训练：数据质量决定AI能力</li>
+                            </ul>
+                        </div>
+
+                        <div class="star-display">
+                            <p>你获得了 <strong id="finalStarCount">0</strong> / 4 颗救援能量星！</p>
+                            <div class="stars" id="finalStars">
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-large" onclick="resetGame()">🔄 重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
